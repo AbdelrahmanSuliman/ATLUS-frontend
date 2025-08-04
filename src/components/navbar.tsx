@@ -98,20 +98,29 @@ export default function Navbar({ isHidden }: Props) {
               className={`fixed top-0 left-0 w-64 h-screen bg-(--background-color) shadow-lg transform transition-transform duration-300 z-40 ${isOpen ? "translate-x-0" : "-translate-x-full"}`}
             >
               <div className="flex flex-col items-start justify-start p-4 space-y-6">
-                <Image src={xImg} alt="x-mark" onClick={toggleNavBar} className="cursor-pointer" />
-                <h1 className="text-xl font-bold">Menu</h1>
-                <Link href="/" onClick={toggleNavBar}>Home</Link>
-                <Link href="/checkout" onClick={toggleNavBar}>Checkout</Link>
-                <Link href="/contact" onClick={toggleNavBar}>Contact</Link>
-                <button onClick={() => { router.push("/me"); toggleNavBar(); }}>
-                  Account
-                </button>
-                {isLoggedIn && (
-                  <button onClick={() => { handleLogout(); toggleNavBar(); }}>
-                    Logout
-                  </button>
-                )}
-              </div>
+  <Image src={xImg} alt="x-mark" onClick={toggleNavBar} className="cursor-pointer" />
+        <h1 className="text-xl font-bold">Menu</h1>
+        <Link href="/" onClick={toggleNavBar}>Home</Link>
+        <Link href="/checkout" onClick={toggleNavBar}>Checkout</Link>
+        <Link href="/contact" onClick={toggleNavBar}>Contact</Link>
+
+        {isLoggedIn ? (
+          <>
+            <button onClick={() => { router.push("/me"); toggleNavBar(); }}>
+              Account
+            </button>
+            <button onClick={() => { handleLogout(); toggleNavBar(); }}>
+              Logout
+            </button>
+          </>
+        ) : (
+          <>
+            <Link href="/login" onClick={toggleNavBar}>Log in</Link>
+            <Link href="/signup" onClick={toggleNavBar}>Sign up</Link>
+          </>
+        )}
+      </div>
+
             </div>
           </nav>
         </>
