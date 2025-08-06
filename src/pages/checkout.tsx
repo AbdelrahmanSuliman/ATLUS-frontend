@@ -89,7 +89,7 @@ export default function Checkout() {
         </div>
 
         {cart.length > 0 && (
-          <div className="md:ml-20 mt-6 text-xl font-semibold p-6 md:w-1/3 rounded-2xl bg-white shadow-lg flex flex-col items-start gap-6 border border-gray-100">
+          <div className="md:ml-20 mt-6 text-xl font-semibold p-6 md:w-1/3 rounded-2xl bg-white shadow-lg flex flex-col items-start gap-6 border border-gray-100 max-h-1/3">
             <span className="text-gray-800 text-2xl font-bold">
               Total: <span className="text-green-600">${total.toFixed(2)}</span>
             </span>

@@ -42,7 +42,9 @@ export default function CartItem({ id, name, price, imageUrl, quantity }: CartIt
             <Image
               src={minusImg}
               alt="decrease"
-              className={`w-5 h-5 ${
+              width={20}
+              height={20}
+              className={`${
                 prodQuantity === 1 ? 'opacity-30' : 'hover:cursor-pointer'
               }`}
               onClick={() => {
@@ -53,7 +55,9 @@ export default function CartItem({ id, name, price, imageUrl, quantity }: CartIt
             <Image
               src={plusImg}
               alt="increase"
-              className="w-5 h-5 hover:cursor-pointer"
+              width={20}
+              height={20}
+              className="hover:cursor-pointer"
               onClick={() => setProdQuantity(prodQuantity + 1)}
             />
           </div>
@@ -67,7 +71,9 @@ export default function CartItem({ id, name, price, imageUrl, quantity }: CartIt
       <Image
         src={deleteImg}
         alt="remove"
-        className="w-5 h-5 mt-1 hover:cursor-pointer opacity-80 hover:opacity-100"
+        width={20}
+        height={20}
+        className="mt-1 hover:cursor-pointer opacity-80 hover:opacity-100"
         onClick={() => removeFromCart(id)}
       />
     </div>
